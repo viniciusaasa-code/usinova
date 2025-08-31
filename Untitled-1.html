@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usinova - Produtos Homologados para Locomotivas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .floating-button {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                        <i class="fas fa-industry text-white text-2xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">USINOVA</h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Início</a>
+                    <a href="#sobre" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Sobre</a>
+                    <a href="#produtos" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Produtos</a>
+                    <a href="#contato" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Contato</a>
+                </nav>
+                
+                <button class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-gradient text-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                        Soluções em Produtos Homologados para Locomotivas
+                    </h2>
+                    <p class="text-xl mb-8 text-blue-100">
+                        Especializada em bicos de combustível e bocais anti-furto de alta qualidade para o setor ferroviário.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contato" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors">
+                            Solicitar Orçamento
+                        </a>
+                        <a href="#produtos" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">
+                            Ver Produtos
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-80 h-80 bg-white/10 rounded-full absolute -top-10 -left-10"></div>
+                        <div class="w-64 h-64 bg-white/5 rounded-full absolute -bottom-10 -right-10"></div>
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/da35db30-3aba-4fa3-9f10-7f7ec013e2d0.png" alt="Locomotiva moderna em movimento com paisagem industrial ao fundo" class="relative z-10 rounded-2xl shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="bg-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-certificate text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Produtos Homologados</h3>
+                    <p class="text-gray-600">Todos os nossos produtos passam por rigorosos testes de qualidade e são homologados.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tools text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Alta Durabilidade</h3>
+                    <p class="text-gray-600">Materiais de primeira qualidade garantindo maior vida útil e desempenho.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-truck text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Entrega Rápida</h3>
+                    <p class="text-gray-600">Entregamos em todo o Brasil com agilidade e segurança.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="bg-gray-50 py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Sobre a USINOVA</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Empresa especializada em soluções para o setor ferroviário, com produtos de alta qualidade e homologados.
+                </p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/adba9e83-cdc0-4dd2-a110-82b05600160e.png" alt="Fachada moderna da empresa USINOVA em São Carlos com logotipo visível" class="rounded-2xl shadow-xl">
+                </div>
+                <div class="md:w-1/2">
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-3">Nossa História</h3>
+                            <p class="text-gray-600">
+                                Localizada em São Carlos-SP, a USINOVA se destaca no mercado por oferecer produtos de altíssima qualidade para locomotivas, com foco em bicos de combustível e bocais anti-furto.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-3">Nossa Missão</h3>
+                            <p class="text-gray-600">
+                                Fornecer soluções confiáveis e duráveis para o setor ferroviário, garantindo segurança e eficiência operacional através de produtos homologados e de excelência.
+                            </p>
+                        </div>
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold text-blue-800 mb-2">Informações da Empresa</h4>
+                            <div class="space-y-2 text-blue-700">
+                                <p><i class="fas fa-map-marker-alt mr-2"></i> Rua José Casale, 361 - São Carlos/SP</p>
+                                <p><i class="fas fa-phone mr-2"></i> (16) 98100-7019 - Eduardo Santos</p>
+                                <p><i class="fas fa-envelope mr-2"></i> usinovaferramentaria@terra.com.br</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produtos" class="bg-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Nossos Produtos</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Conheça nossa linha completa de produtos homologados para locomotivas
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-xl p-6 shadow-lg">
+                    <div class="w-full h-48 bg-gray-100 rounded-lg mb-6 flex items-center justify-center">
+                        <img src="blob:https://web.whatsapp.com/b91d30e5-4e5d-4e12-b36d-d3049bffe873">
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Bico para Combustível</h3>
+                    <p class="text-gray-600 mb-4">
+                        Bico de alta precisão para abastecimento de combustível em locomotivas, fabricado com materiais resistentes à corrosão.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-blue-600">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Material: Aço Inoxidável</span>
+                        </li>
+                        <li class="flex items-center text-blue-600">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Homologado</span>
+                        </li>
+                        <li class="flex items-center text-blue-600">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Alta Durabilidade</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Solicitar Informações
+                    </button>
+                </div>
+
+                <!-- Product 2 - Bico Premium -->
+                <div class="product-card bg-white rounded-xl p-6 shadow-lg">
+                    <div class="w-full h-48 bg-gray-100 rounded-lg mb-6 flex items-center justify-center">
+                        <img src="blob:https://web.whatsapp.com/85978d54-671e-4c60-9593-e137fb30e74f">
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Bico Premium</h3>
+                    <p class="text-gray-600 mb-4">
+                        Bico de combustível premium com tecnologia avançada, maior vazão e durabilidade superior para operações intensivas.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-blue-600">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Material: Titânio Reforçado</span>
+                        </li>
+                        <li class="flex items-center text-blue-600">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Vazão Otimizada</span>
+                        </li>
+                        <li class="flex items-center text-blue-600">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Resistência Extrema</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Solicitar Informações
+                    </button>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-xl p-6 shadow-lg">
+                    <div class="w-full h-48 bg-gray-100 rounded-lg mb-6 flex items-center justify-center">
+                        <img src="blob:https://web.whatsapp.com/2b981982-d7ae-424e-bc7a-a46a524c4d3f">
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Bocal Anti-Furto Premium</h3>
+                    <p class="text-gray-600 mb-4">
+                        Modelo premium com sistema de segurança avançado contra furto de combustível, ideal para operações críticas.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-blue-600">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Sistema de Bloqueio</span>
+                        </li>
+                        <li class="flex items-center text-blue-600">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Material Reforçado</span>
+                        </li>
+                        <li class="flex items-center text-blue-600">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Fácil Instalação</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Solicitar Informações
+                    </button>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-xl p-6 shadow-lg">
+                    <div class="w-full h-48 bg-gray-100 rounded-lg mb-6 flex items-center justify-center">
+                        <img src="https://sdmntpreastus2.oaiusercontent.com/files/00000000-b9ec-61f6-a29c-839683f1da6c/raw?se=2025-08-31T23%3A28%3A33Z&sp=r&sv=2024-08-04&sr=b&scid=00d07e1b-321b-5354-9bed-4249883673df&skoid=5c72dd08-68ae-4091-b4e1-40ccec0693ae&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-08-31T11%3A01%3A02Z&ske=2025-09-01T11%3A01%3A02Z&sks=b&skv=2024-08-04&sig=jLgKc59Q%2BMq8YWBY27SD%2BB/tapVqobuWYCGEQxStQX0%3D">
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Bocal Anti-Furto Standard</h3>
+                    <p class="text-gray-600 mb-4">
+                        Modelo standard com proteção eficiente contra furto, oferecendo segurança e confiabilidade a um custo acessível.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-blue-600">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Proteção Básica</span>
+                        </li>
+                        <li class="flex items-center text-blue-600">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Baixa Manutenção</span>
+                        </li>
+                        <li class="flex items-center text-blue-600">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Compatível Universal</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Solicitar Informações
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="bg-gray-50 py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Entre em Contato</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Estamos à disposição para esclarecer dúvidas e fornecer orçamentos
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="contact-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Informações de Contato</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Endereço</h4>
+                                <p class="text-gray-600">Rua José Casale, 361<br>São Carlos - SP</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-phone text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Telefone</h4>
+                                <p class="text-gray-600">(16) 98100-7019<br>Eduardo Santos - Gerente Comercial</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Email</h4>
+                                <p class="text-gray-600">usinovaferramentaria@terra.com.br</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-clock text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Horário de Atendimento</h4>
+                                <p class="text-gray-600">Segunda a Sexta: 8h às 18h<br>Sábado: 8h às 12h</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Envie uma Mensagem</h3>
+                    
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Nome</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Email</label>
+                                <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">Telefone</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">Assunto</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option>Orçamento</option>
+                                <option>Informações Técnicas</option>
+                                <option>Suporte</option>
+                                <option>Outro</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">Mensagem</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mt-16">
+                <div class="map-container">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5d420906-592c-416a-a227-b5474a5520fc.png" alt="Mapa mostrando a localização da USINOVA em São Carlos SP com marcador na Rua José Casale 361" class="w-full h-96 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-industry text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">USINOVA</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Especializada em produtos homologados para locomotivas, com qualidade e confiabilidade.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com/usinova_usitrava" target="_blank" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Produtos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Bico para Combustível</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Bico Premium</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Bocal Anti-Furto Premium</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Bocal Anti-Furto Standard</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Links Rápidos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="text-gray-400 hover:text-white transition-colors">Sobre</a></li>
+                        <li><a href="#produtos" class="text-gray-400 hover:text-white transition-colors">Produtos</a></li>
+                        <li><a href="#contato" class="text-gray-400 hover:text-white transition-colors">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Contato</h4>
+                    <div class="space-y-3 text-gray-400">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> Rua José Casale, 361</p>
+                        <p><i class="fas fa-phone mr-2"></i> (16) 98100-7019</p>
+                        <p><i class="fas fa-envelope mr-2"></i> usinovaferramentaria@terra.com.br</p>
+                        <p><i class="fas fa-city mr-2"></i> São Carlos - SP</p>
+                        <p><i class="fab fa-instagram mr-2"></i> @usinova_usitrava</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 USINOVA. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5516981007019" target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg floating-button hover:bg-green-600 transition-colors z-50">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handling
+        const contactForm = document.querySelector('form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Obrigado pelo seu contato! Retornaremos em breve.');
+                this.reset();
+            });
+        }
+
+        // Product buttons click handling
+        document.querySelectorAll('.product-card button').forEach(button => {
+            button.addEventListener('click', function() {
+                const productName = this.closest('.product-card').querySelector('h3').textContent;
+                document.querySelector('input[type="tel"]').focus();
+                document.querySelector('select').value = 'Orçamento';
+                document.querySelector('textarea').value = `Gostaria de informações sobre: ${productName}`;
+                document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.md\\:hidden').addEventListener('click', function() {
+            const nav = document.querySelector('nav');
+            nav.classList.toggle('hidden');
+            nav.classList.toggle('flex');
+            nav.classList.toggle('flex-col');
+            nav.classList.toggle('absolute');
+            nav.classList.toggle('top-full');
+            nav.classList.toggle('left-0');
+            nav.classList.toggle('right-0');
+            nav.classList.toggle('bg-white');
+            nav.classList.toggle('shadow-lg');
+            nav.classList.toggle('p-4');
+            nav.classList.toggle('space-y-4');
+        });
+    </script>
+</body>
+</html>
